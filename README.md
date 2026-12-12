@@ -6,7 +6,7 @@ This repository is created for university practice.
 Klevisa Deva
 
 ## Subject
-Selected Topics in Algorithms
+Advanced Software Engineering.
 
 ## Description
 This repository is used to practice Git and GitHub, including commits, pushes and branches.
