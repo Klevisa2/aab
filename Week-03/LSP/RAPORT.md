@@ -6,40 +6,42 @@ Ofruesi i pageses duhet te pranoje cdo shume pozitive ne cent dhe te refuzoje ze
 
 Card dhe Voucher duhet te respektojne te njejten kontrate.
 
-## 2. Implementimi
+## 2. Implementimi i korrigjuar
 
-U krijua klasa baze PaymentMethod me metoden pay dhe validimin e shumes.
+PaymentMethod percakton kontraten e perbashket pay dhe validimin e shumes.
 
-Card dhe Voucher implementojne te njejten kontrate. Te dyja pranojne shuma pozitive dhe refuzojne shuma jo pozitive me ValueError.
+Card dhe Voucher implementojne te njejten kontrate. Te dyja pranojne shuma pozitive dhe hedhin ValueError per shuma zero ose negative.
 
-Kjo lejon qe Card dhe Voucher te zevendesojne njera-tjetren pa ndryshuar ReservationService.
+ReservationService perdor abstraksionin PaymentMethod, ndaj mund te punoje me Card ose Voucher pa ndryshuar logjiken e rezervimit.
 
-## 3. Rezultati i ekzekutimit
+## 3. Rezultati pas korrigjimit
 
-Student1 rezervoi me sukses vendin e fundit ne kursin Java Advanced.
+Student1 rezervon me sukses vendin e fundit me Card.
 
-Student2 mori statusin FULL.
+Student2 merr statusin FULL kur kerkon te njejtin vend.
 
-Ne kursin e ri per bursen, pagesa me Voucher u pranua.
+Ne kursin e ri per bursen, Student2 rezervon me sukses me Voucher.
 
 ## 4. Testet
 
-Komanda: python -m unittest -v test_lsp.py
+Komanda: python -m unittest discover -s . -p "test_*.py" -v
 
-Ran 6 tests
+Shtate teste kontrollojne:
+- Pranimin e pagesave pozitive nga Card dhe Voucher.
+- Refuzimin e vlerave zero dhe negative.
+- Rezervimin e vendit te fundit.
+- Statusin FULL per Student2.
+- Rezervimin e bursave me Voucher.
+- Rastin kufitar prej 1 cent.
 
-OK
+## 5. Rasti shtese kufitar
 
-Te gjashta testet perfunduan me sukses.
+Vlera 1 cent eshte shuma me e vogel pozitive e testuar. Te dy metodat e pageses duhet ta pranojne.
 
-## 5. Rastet kufitare
+## 6. Dalja para korrigjimit
 
-U testuan pagesat me vlere zero dhe negative per te dy ofruesit. Te gjitha u refuzuan me ValueError.
-
-## 6. Shënim mbi materialin fillestar
-
-Implementimi dhe testet e ketij projekti u krijuan sipas pershkrimit te detyres. Materiali origjinal PARA dhe testet fillestare nuk ishin te disponueshme, prandaj nuk mund te dokumentohet nje ekzekutim real para korrigjimit ose identifikimi i dy shkeljeve ne kodin fillestar.
+Kodi fillestar i PARA dhe testet origjinale nuk ishin te disponueshme. Per kete arsye nuk mund te paraqitet nje dalje autentike para korrigjimit ose te identifikohen dy hyrjet origjinale SHKELJE. Nuk jane shpikur rezultate per kodin qe nuk kemi.
 
 ## 7. Perfundimi
 
-Implementimi demonstron Liskov Substitution Principle (LSP), sepse Card dhe Voucher respektojne te njejten kontrate dhe mund te perdoren ne menyre te zevendesueshme.
+Implementimi i korrigjuar demonstron Liskov Substitution Principle. Card dhe Voucher mund te zevendesojne njera-tjetren, duke respektuar te njejten kontrate per shumat pozitive, zero dhe negative.

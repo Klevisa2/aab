@@ -2,41 +2,37 @@
 
 ## 1. Problemi
 
-ReservationService ishte i lidhur me krijimin e nje ofruesi konkret te pageses. Kjo e bente te veshtire simulimin e nje refuzimi pagese.
+Kur ReservationService krijon vete nje ofrues konkret te pageses, nuk mund te zevendesohet lehtesisht ofruesi me nje implementim qe refuzon nje pagese te vlefshme. Kjo e ben te veshtire simulimin dhe testimin e refuzimit.
 
 ## 2. Zgjidhja
 
-Ofruesi i pageses injektohet ne konstruktorin e ReservationService.
+Ofruesi injektohet ne konstruktorin e ReservationService.
 
 Sherbimi varet nga abstraksioni PaymentProvider dhe jo nga nje implementim konkret.
 
 U krijuan dy implementime:
-- AcceptingPaymentProvider: pranon pagesa pozitive.
-- DecliningPaymentProvider: refuzon pagesa pozitive.
+- AcceptingPaymentProvider pranon pagesa pozitive.
+- DecliningPaymentProvider refuzon pagesa pozitive.
 
 ## 3. Rezultati i ekzekutimit
 
 Ne skenarin normal:
-- Student1 pagoi 9000 cent dhe rezervoi vendin e fundit.
-- Student2 mori statusin FULL.
-- U regjistrua nje pagese dhe nje njoftim.
+- Student1 paguan 9000 cent dhe rezervon vendin e fundit.
+- Student2 merr statusin FULL.
+- Pagesa dhe njoftimi regjistrohen ne memorie.
 
 Ne skenarin e refuzimit:
-- Pagesa e vlefshme prej 9000 cent u refuzua.
-- Rezervimi nuk u konfirmua.
-- Vendi mbeti i lire.
-- Nuk u regjistrua pagese.
+- Pagesa e vlefshme prej 9000 cent refuzohet.
+- Rezervimi nuk konfirmohet.
+- Vendi mbetet i lire.
+- Nuk regjistrohet pagese.
 
 ## 4. Testet
 
-Komanda: python -m unittest -v test_dip.py
+Komanda: python -m unittest discover -s . -p "test_*.py" -v
 
-Ran 4 tests
-
-OK
-
-Te katerta testet perfunduan me sukses.
+Kater teste kontrollojne rezervimin normal, statusin FULL, refuzimin e nje pagese te vlefshme dhe refuzimin e shumes zero.
 
 ## 5. Perfundimi
 
-Implementimi demonstron Dependency Inversion Principle (DIP), sepse ReservationService varet nga abstraksioni PaymentProvider. Ofruesi mund te zevendesohet pa ndryshuar logjiken e sherbimit.
+Implementimi demonstron Dependency Inversion Principle. ReservationService varet nga abstraksioni PaymentProvider dhe ofruesi mund te zevendesohet pa ndryshuar logjiken e sherbimit.

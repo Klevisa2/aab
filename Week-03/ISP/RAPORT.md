@@ -8,7 +8,7 @@ Nje nderfaqe e vetme me funksione studentore dhe administrative do t'i detyronte
 
 Nderfaqet u ndane ne StudentView dhe AdminView.
 
-StudentOnly implementon vetem StudentView. StudentWithAdminAccess implementon te dyja nderfaqet.
+StudentOnly implementon vetem StudentView. StudentWithAdminAccess implementon StudentView dhe AdminView.
 
 StudentScreen kerkon StudentView, ndersa AdminScreen kerkon AdminView. Kur AdminScreen merr nje objekt StudentOnly, demonstrimi kap perjashtimin e qellimshem TypeError.
 
@@ -32,14 +32,10 @@ StudentWithAdminAccess mund te perdoret me sukses nga AdminScreen.
 
 ## 5. Testet
 
-Komanda: python -m unittest -v test_isp.py
+Komanda: python -m unittest discover -s . -p "test_*.py" -v
 
-Ran 7 tests
-
-OK
-
-Te shtata testet perfunduan me sukses.
+Shtate teste kontrollojne rezervimin, pagesen, njoftimin, ekranin studentor dhe aksesin administrativ.
 
 ## 6. Perfundimi
 
-Implementimi demonstron Interface Segregation Principle (ISP), sepse klasat implementojne vetem nderfaqet dhe metodat qe u nevojiten.
+Implementimi demonstron Interface Segregation Principle, sepse klasat implementojne vetem nderfaqet dhe metodat qe u nevojiten.
